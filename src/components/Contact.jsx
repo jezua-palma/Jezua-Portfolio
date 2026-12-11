@@ -6,21 +6,37 @@ import { CONTACT_EMAIL, HCAPTCHA_SITE_KEY, WEB3FORMS_ACCESS_KEY } from '../conta
 let hcaptchaLoadPromise;
 
 const loadHCaptcha = () => {
-  if (window.hcaptcha) return Promise.resolve(window.hcaptcha);
+  if (window.hcaptcha?.render) return Promise.resolve(window.hcaptcha);
   if (!hcaptchaLoadPromise) {
     hcaptchaLoadPromise = new Promise((resolve, reject) => {
+      const callbackName = `portfolioHCaptchaLoaded_${Math.random().toString(36).slice(2)}`;
       const script = document.createElement('script');
-      script.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off';
+      let timeoutId;
+      const clearCallback = () => {
+        clearTimeout(timeoutId);
+        delete window[callbackName];
+      };
+      const fail = (error) => {
+        clearCallback();
+        hcaptchaLoadPromise = null;
+        reject(error);
+      };
+
+      window[callbackName] = () => {
+        const hcaptcha = window.hcaptcha;
+        if (hcaptcha?.render) {
+          clearCallback();
+          resolve(hcaptcha);
+        } else {
+          fail(new Error('hCaptcha did not initialize.'));
+        }
+      };
+
+      script.src = `https://js.hcaptcha.com/1/api.js?onload=${callbackName}&render=explicit&recaptchacompat=off`;
       script.async = true;
       script.defer = true;
-      script.onload = () => {
-        if (window.hcaptcha) resolve(window.hcaptcha);
-        else reject(new Error('hCaptcha did not initialize.'));
-      };
-      script.onerror = () => {
-        hcaptchaLoadPromise = null;
-        reject(new Error('Unable to load hCaptcha.'));
-      };
+      script.onerror = () => fail(new Error('Unable to load hCaptcha.'));
+      timeoutId = setTimeout(() => fail(new Error('Timed out while loading hCaptcha.')), 15000);
       document.head.appendChild(script);
     });
   }
@@ -100,7 +116,7 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       showFeedback(false, 'Please fill out all required fields.');
       return;
     }
@@ -134,17 +150,18 @@ const Contact = () => {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          name: formData.name,
-          email: formData.email,
-          subject: `New Portfolio Inquiry: ${formData.subject} from ${formData.name}`,
-          message: formData.message,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: `New Portfolio Inquiry: ${formData.subject} from ${formData.name.trim()}`,
+          message: formData.message.trim(),
           from_name: 'Jezua dev Portfolio',
+          replyto: formData.email.trim(),
           'h-captcha-response': hcaptchaToken,
         })
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
-      if (!response.ok || !data.success) {
+      if (!response.ok || data.success !== true) {
         throw new Error(data.message || 'Submission failed');
       }
 

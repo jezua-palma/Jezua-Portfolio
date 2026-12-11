@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { CONTACT_EMAIL, HCAPTCHA_SITE_KEY, WEB3FORMS_ACCESS_KEY } from '../src/contact.js';
-import { certifications, getAge, projects } from '../src/data/portfolio.js';
+import { certifications, getAge, projects, resumeCertifications } from '../src/data/portfolio.js';
 import { getAssistantResponse } from '../src/data/responses.js';
 
 test('contact form has public Web3Forms and hCaptcha configuration', () => {
@@ -16,8 +18,22 @@ test('age calculation handles birthdays before and on the birthday', () => {
 });
 
 test('certifications are shared across the portfolio and resume', () => {
-  assert.equal(certifications.length, 7);
+  assert.equal(certifications.length, 9);
   assert.ok(certifications.every(({ title, issuer, date, img }) => title && issuer && date && img));
+});
+
+test('resume replaces the two older SoloLearn courses with the supplied DICT certificates', () => {
+  const resumeTitles = resumeCertifications.map(({ title }) => title);
+  const newCertificates = certifications.filter(({ title }) =>
+    ['Internet of Things Using Arduino in TinkerCad', 'Advanced Level of Software Engineering'].includes(title),
+  );
+
+  assert.equal(resumeCertifications.length, 7);
+  assert.ok(!resumeTitles.includes('Introduction to C#'));
+  assert.ok(!resumeTitles.includes('Introduction to HTML'));
+  assert.ok(newCertificates.every(({ title, img }) =>
+    resumeTitles.includes(title) && existsSync(fileURLToPath(new URL(`../public${img}`, import.meta.url))),
+  ));
 });
 
 test('projects use shared portfolio data with complete case-study details', () => {

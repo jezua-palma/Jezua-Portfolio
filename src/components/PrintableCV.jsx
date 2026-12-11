@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Mail, Phone, MapPin, Printer, Eye, Download } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CONTACT_EMAIL } from '../contact';
-import { certifications } from '../data/portfolio';
+import { resumeCertifications } from '../data/portfolio';
 import useDialogAccessibility from '../hooks/useDialogAccessibility';
 
 const PrintableCV = () => {
@@ -27,7 +27,7 @@ const PrintableCV = () => {
     const opt = {
       margin:       0,
       filename:     `Jezua_Errol_Palma_CV${includePhoto ? '_With_Photo' : ''}.pdf`,
-      pagebreak:    { mode: ['css', 'legacy'] },
+      pagebreak:    { mode: ['css'] },
       image:        { type: 'jpeg', quality: 0.98 },
       html2canvas:  { 
         scale: 2, 
@@ -320,7 +320,7 @@ const PrintableCV = () => {
             Certifications
           </h2>
           <div className="space-y-1.5 text-xs sm:text-sm">
-            {certifications.map((c, i) => (
+            {resumeCertifications.map((c, i) => (
               <div 
                 key={i} 
                 onClick={() => setCvLightbox(c)} 
@@ -405,7 +405,7 @@ const PrintableCV = () => {
                   </button>
                   <a
                     href={cvLightbox.img}
-                    download={`${cvLightbox.title.replace(/\s+/g, '_')}_Certificate.jpg`}
+                    download={`${cvLightbox.title.replace(/\s+/g, '_')}_Certificate.${cvLightbox.img.split('.').pop()}`}
                     className="px-5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold shadow-md transition-all flex items-center space-x-1.5"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
@@ -448,16 +448,16 @@ const PrintableCV = () => {
 
           @page {
             size: A4 portrait;
-            margin: 0 !important;
+            margin: 6mm 7mm !important;
           }
 
           .harvard-cv-card {
-            max-width: 100% !important;
-            width: 100vw !important;
+            max-width: none !important;
+            width: 100% !important;
             height: auto !important;
-            min-height: 296mm !important;
+            min-height: 0 !important;
             margin: 0 !important;
-            padding: 5mm 9mm !important;
+            padding: 0 2mm !important;
             background: white !important;
             border: none !important;
             border-radius: 0 !important;
@@ -472,16 +472,16 @@ const PrintableCV = () => {
           }
 
           .harvard-profile-photo {
-            width: 20mm !important;
-            height: 24mm !important;
-            margin: 0 0 0 4mm !important;
+            width: 18mm !important;
+            height: 22mm !important;
+            margin: 0 0 0 3mm !important;
             border-radius: 2mm !important;
           }
 
           .harvard-section {
-            margin-top: 6px !important;
-            break-inside: avoid !important;
-            page-break-inside: avoid !important;
+            margin-top: 4px !important;
+            break-inside: auto !important;
+            page-break-inside: auto !important;
           }
 
           .harvard-heading {
@@ -503,12 +503,13 @@ const PrintableCV = () => {
             padding: 1px 0 !important;
             margin: 0 !important;
             border-radius: 0 !important;
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
           }
 
-          h1 { font-size: 16pt !important; line-height: 1.1 !important; }
-          h2 { font-size: 8.5pt !important; }
-          h3 { font-size: 8.5pt !important; }
-          p, span, li, a { font-size: 7pt !important; line-height: 1.18 !important; }
+          h1 { font-size: 16pt !important; line-height: 1.08 !important; }
+          h2, h3 { font-size: 8.5pt !important; }
+          p, span, li, a { font-size: 7.5pt !important; line-height: 1.16 !important; }
 
           .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 2px !important; }
           .space-y-1\\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1px !important; }
@@ -520,7 +521,7 @@ const PrintableCV = () => {
           display: block !important;
           width: 210mm !important;
           height: auto !important;
-          min-height: 296mm !important;
+          min-height: 0 !important;
           padding: 5mm 9mm !important;
           background: white !important;
           border: none !important;
@@ -543,16 +544,16 @@ const PrintableCV = () => {
         }
 
         #cv-document-card.downloading-pdf .harvard-profile-photo {
-          width: 20mm !important;
-          height: 24mm !important;
-          margin: 0 0 0 4mm !important;
+          width: 18mm !important;
+          height: 22mm !important;
+          margin: 0 0 0 3mm !important;
           border-radius: 2mm !important;
         }
 
         #cv-document-card.downloading-pdf .harvard-section {
-          margin-top: 6px !important;
-          break-inside: avoid !important;
-          page-break-inside: avoid !important;
+          margin-top: 4px !important;
+          break-inside: auto !important;
+          page-break-inside: auto !important;
         }
 
         #cv-document-card.downloading-pdf .harvard-heading {
@@ -575,15 +576,17 @@ const PrintableCV = () => {
           padding: 1px 0 !important;
           margin: 0 !important;
           border-radius: 0 !important;
+          break-inside: avoid !important;
+          page-break-inside: avoid !important;
         }
 
-        #cv-document-card.downloading-pdf h1 { font-size: 16pt !important; line-height: 1.1 !important; }
-        #cv-document-card.downloading-pdf h2 { font-size: 8.5pt !important; }
+        #cv-document-card.downloading-pdf h1 { font-size: 16pt !important; line-height: 1.08 !important; }
+        #cv-document-card.downloading-pdf h2,
         #cv-document-card.downloading-pdf h3 { font-size: 8.5pt !important; }
         #cv-document-card.downloading-pdf p, 
         #cv-document-card.downloading-pdf span, 
         #cv-document-card.downloading-pdf li, 
-        #cv-document-card.downloading-pdf a { font-size: 7pt !important; line-height: 1.18 !important; }
+        #cv-document-card.downloading-pdf a { font-size: 7.5pt !important; line-height: 1.16 !important; }
 
         #cv-document-card.downloading-pdf .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 2px !important; }
         #cv-document-card.downloading-pdf .space-y-1\\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1px !important; }

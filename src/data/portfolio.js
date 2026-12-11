@@ -226,6 +226,22 @@ export const certifications = [
     id: 'CC-GQ4FCDTJ',
   },
   {
+    title: 'Internet of Things Using Arduino in TinkerCad',
+    issuer: 'DICT Digital Workforce Hub',
+    date: 'December 7, 2026 (8 hours)',
+    img: '/assets/cert_dict_iot_arduino.png',
+    verifyUrl: 'https://dict.gov.ph/',
+    id: 'D-7802255550JE',
+  },
+  {
+    title: 'Advanced Level of Software Engineering',
+    issuer: 'DICT Digital Workforce Hub',
+    date: 'November 25, 2026 (8 hours)',
+    img: '/assets/cert_dict_advanced_software_engineering.png',
+    verifyUrl: 'https://dict.gov.ph/',
+    id: 'D-8018535574JE',
+  },
+  {
     title: 'Introduction to C#',
     issuer: 'Sololearn',
     date: 'January 12, 2026',
@@ -242,6 +258,10 @@ export const certifications = [
     id: 'CC-5ULFDOUI',
   },
 ];
+
+export const resumeCertifications = certifications.filter(
+  ({ title }) => title !== 'Introduction to C#' && title !== 'Introduction to HTML',
+);
 
 export const projects = [
   {
