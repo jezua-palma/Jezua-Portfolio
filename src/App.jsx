@@ -8,13 +8,19 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Certificates from './components/Certificates';
 import Services from './components/Services';
-import Testimonials from './components/Testimonials';
+import Process from './components/Process';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import PrintableCV from './components/PrintableCV';
+import ProjectCaseStudy from './components/ProjectCaseStudy';
 import IntroLoader from './components/IntroLoader';
 
 const AIAssistant = lazy(() => import('./components/AIAssistant'));
+
+const getProjectRouteId = () => {
+  const match = window.location.pathname.match(/^\/projects\/([a-z0-9-]+)\/?$/);
+  return match ? match[1] : null;
+};
 
 const hasSeenIntro = () => {
   try {
@@ -29,7 +35,17 @@ function App() {
   const [theme, setTheme] = useState('dark-dashboard');
   const [aiAssistantActive, setAiAssistantActive] = useState(false);
   const [showIntro, setShowIntro] = useState(() => !hasSeenIntro());
+  const [projectRouteId, setProjectRouteId] = useState(getProjectRouteId);
   const finishIntro = useCallback(() => setShowIntro(false), []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setProjectRouteId(getProjectRouteId());
+      setTheme('dark-dashboard');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     if (showIntro) {
@@ -44,33 +60,10 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className={`app-shell ${theme === 'dark-dashboard' ? 'dashboard-theme' : 'cv-theme'}`}>
-      {showIntro && <IntroLoader onComplete={finishIntro} />}
+      {showIntro && !projectRouteId && <IntroLoader onComplete={finishIntro} />}
 
       <AnimatePresence mode="wait">
-        {theme === 'dark-dashboard' ? (
-          <motion.div
-            key="dashboard"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="min-h-screen"
-          >
-            <Navbar theme={theme} setTheme={setTheme} />
-            <main>
-              <Hero setTheme={setTheme} isPaused={aiAssistantActive} />
-              <About isPaused={aiAssistantActive} />
-              <Skills isPaused={aiAssistantActive} />
-              <Projects />
-              <Experience />
-              <Certificates />
-              <Services />
-              <Testimonials />
-              <Contact />
-            </main>
-            <Footer />
-          </motion.div>
-        ) : (
+        {theme === 'white-cv' ? (
           <motion.div
             key="cv"
             initial={{ opacity: 0 }}
@@ -78,10 +71,42 @@ function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <Navbar theme={theme} setTheme={setTheme} />
+            <Navbar theme={theme} setTheme={setTheme} isProjectRoute={Boolean(projectRouteId)} />
             <main className="pt-20">
               <PrintableCV />
             </main>
+          </motion.div>
+        ) : (
+          <motion.div
+            key={projectRouteId ? `project-${projectRouteId}` : 'dashboard'}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="min-h-screen"
+          >
+            <Navbar theme={theme} setTheme={setTheme} isProjectRoute={Boolean(projectRouteId)} />
+            {projectRouteId ? (
+              <>
+                <ProjectCaseStudy projectId={projectRouteId} />
+                <Footer />
+              </>
+            ) : (
+              <>
+                <main>
+                  <Hero setTheme={setTheme} isPaused={aiAssistantActive} />
+                  <About isPaused={aiAssistantActive} />
+                  <Services />
+                  <Projects />
+                  <Skills isPaused={aiAssistantActive} />
+                  <Process />
+                  <Experience />
+                  <Certificates />
+                  <Contact />
+                </main>
+                <Footer />
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

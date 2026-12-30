@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Code2, Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { navigation } from '../data/portfolio';
 
-const Navbar = ({ theme, setTheme }) => {
+const Navbar = ({ theme, setTheme, isProjectRoute = false }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -17,7 +17,7 @@ const Navbar = ({ theme, setTheme }) => {
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0);
 
-      if (theme === 'dark-dashboard') {
+      if (theme === 'dark-dashboard' && !isProjectRoute) {
         const currentSection = navigation.find(({ href }) => {
           const element = document.querySelector(href);
           if (!element) return false;
@@ -38,7 +38,7 @@ const Navbar = ({ theme, setTheme }) => {
       window.removeEventListener('scroll', handleScroll);
       if (frameId) cancelAnimationFrame(frameId);
     };
-  }, [theme]);
+  }, [theme, isProjectRoute]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -52,12 +52,18 @@ const Navbar = ({ theme, setTheme }) => {
   const handleClick = (event, href) => {
     event.preventDefault();
     setIsOpen(false);
+    const target = document.querySelector(href);
     if (theme === 'white-cv') {
       setTheme('dark-dashboard');
-      window.setTimeout(() => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }), 100);
+      window.setTimeout(() => {
+        const cvTarget = document.querySelector(href);
+        if (cvTarget) cvTarget.scrollIntoView({ behavior: 'smooth' });
+        else window.location.href = `/${href}`;
+      }, 100);
       return;
     }
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    else window.location.href = `/${href}`;
   };
 
   return (
@@ -65,7 +71,7 @@ const Navbar = ({ theme, setTheme }) => {
       className={`site-nav no-print ${isScrolled || theme === 'white-cv' ? 'site-nav-scrolled' : ''}`}
       aria-label="Main navigation"
     >
-      {theme === 'dark-dashboard' && (
+      {theme === 'dark-dashboard' && !isProjectRoute && (
         <div
           className="scroll-progress"
           role="progressbar"
@@ -79,7 +85,7 @@ const Navbar = ({ theme, setTheme }) => {
       )}
       <div className="site-nav-inner">
         <a
-          href="#home"
+          href={isProjectRoute ? '/#home' : '#home'}
           onClick={(event) => handleClick(event, '#home')}
           className="site-brand"
           aria-label="Jezua Palma, home"
@@ -88,7 +94,7 @@ const Navbar = ({ theme, setTheme }) => {
           <span>Jezua Palma</span>
         </a>
 
-        {theme === 'dark-dashboard' && (
+        {theme === 'dark-dashboard' && !isProjectRoute && (
           <div className="site-nav-links">
             {navigation.map((item) => (
               <a
@@ -106,7 +112,7 @@ const Navbar = ({ theme, setTheme }) => {
 
         <div className="site-nav-actions">
           <a
-            href="#contact"
+            href={isProjectRoute ? '/#contact' : '#contact'}
             className="hire-cta"
             onClick={(event) => handleClick(event, '#contact')}
           >
@@ -121,7 +127,7 @@ const Navbar = ({ theme, setTheme }) => {
           >
             {theme === 'dark-dashboard' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          {theme === 'dark-dashboard' && (
+          {theme === 'dark-dashboard' && !isProjectRoute && (
             <button
               type="button"
               onClick={() => setIsOpen((open) => !open)}
@@ -136,7 +142,7 @@ const Navbar = ({ theme, setTheme }) => {
         </div>
       </div>
 
-      {theme === 'dark-dashboard' && (
+      {theme === 'dark-dashboard' && !isProjectRoute && (
         <div
           id="mobile-navigation"
           className={`mobile-navigation ${isOpen ? 'is-open' : ''}`}

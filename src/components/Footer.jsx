@@ -56,13 +56,12 @@ const Footer = () => {
   const handleQuickLink = (e, href) => {
     e.preventDefault();
     const target = document.querySelector(href);
-    if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({
-        top: top,
-        behavior: 'smooth'
-      });
+    if (!target) {
+      window.location.href = `/${href}`;
+      return;
     }
+    const top = target.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top, behavior: 'smooth' });
   };
 
   return (
@@ -83,19 +82,19 @@ const Footer = () => {
               <span className="gradient-text">Jezua Palma</span>
             </a>
             <p className="text-sm text-gray-500 mt-2">
-              Developer & Designer | AI-Assisted Developer
+              Full Stack Web Developer
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="flex flex-wrap justify-center gap-6">
             <a href="#about" onClick={(e) => handleQuickLink(e, '#about')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">About</a>
-            <a href="#skills" onClick={(e) => handleQuickLink(e, '#skills')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Skills</a>
+            <a href="#skills" onClick={(e) => handleQuickLink(e, '#skills')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Tech Stack</a>
             <a href="#projects" onClick={(e) => handleQuickLink(e, '#projects')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Projects</a>
             <a href="#experience" onClick={(e) => handleQuickLink(e, '#experience')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Experience</a>
             <a href="#certificates" onClick={(e) => handleQuickLink(e, '#certificates')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Credentials</a>
             <a href="#services" onClick={(e) => handleQuickLink(e, '#services')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Services</a>
-            <a href="#testimonials" onClick={(e) => handleQuickLink(e, '#testimonials')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Testimonials</a>
+            <a href="#process" onClick={(e) => handleQuickLink(e, '#process')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Process</a>
             <a href="#contact" onClick={(e) => handleQuickLink(e, '#contact')} className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Contact</a>
           </div>
 

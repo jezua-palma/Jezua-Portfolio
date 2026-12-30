@@ -3,25 +3,17 @@ export const BIRTH_DATE = '2003-10-11';
 export const navigation = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Certificates', href: '#certificates' },
   { name: 'Services', href: '#services' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Tech Stack', href: '#skills' },
   { name: 'Contact', href: '#contact' },
 ];
 
-export const portfolioHighlights = [
-  { value: '15+', label: 'Projects Completed' },
-  { value: '12+', label: 'Technologies Mastered' },
-  { value: '98%', label: 'Client Satisfaction' },
-];
-
 export const aboutHighlights = [
-  { title: 'Development & Design', desc: 'Crafting robust and highly secure server architectures using Python (Flask & Django) and modern frontends in React and Next.js.' },
-  { title: 'Low-Code & Visual Systems', desc: 'Developing rapid internal CRM infrastructures and workflow blast systems using visual engines like Bubble.io.' },
-  { title: 'AI-Assisted Efficiency', desc: 'Integrating machine learning APIs, advanced prompt engineering, and visual automation scripts into corporate systems.' },
-  { title: 'UX & Motion Design', desc: 'Creating smooth, human-centric responsive layouts optimized for fast load times and spectacular visual feedback.' },
+  { title: 'I start with the problem', desc: 'I clarify what a product needs to do before choosing patterns, tools, or visual treatments.' },
+  { title: 'Design and engineering together', desc: 'I work across interface design and implementation, keeping layouts useful, responsive, and maintainable.' },
+  { title: 'Practical systems', desc: 'My projects span React interfaces, Python and Flask apps, database-backed tools, and Bubble.io workflows.' },
+  { title: 'Thoughtful delivery', desc: 'I pay attention to accessibility, clear feedback, and the details that make a product easier to use.' },
 ];
 
 export const skillCategories = [
@@ -68,54 +60,44 @@ export const skillsByCategory = {
 
 export const services = [
   {
-    icon: 'Layers',
-    title: 'Web Development & Design',
-    desc: 'Building robust, highly secure backend services in Python (Flask/Django) paired with cutting-edge frontend interfaces in React and Next.js.',
-    accent: 'via-neon-cyan',
-    glowColor: 'from-neon-cyan/10 to-transparent',
-  },
-  {
     icon: 'Monitor',
-    title: 'Responsive Website Design',
-    desc: 'Creating human-centric websites that work seamlessly across desktop, tablet, and mobile with rapid responsive stylesheet velocity.',
-    accent: 'via-neon-violet',
-    glowColor: 'from-neon-violet/10 to-transparent',
+    title: 'Responsive websites',
+    desc: 'Business sites, landing pages, and portfolios that keep their structure and clarity on phones, tablets, and desktop.',
   },
   {
-    icon: 'Sparkles',
-    title: 'UI/UX Enhancement',
-    desc: 'Refining software with interactive physics, smooth animations, glassmorphic elements, and premium dark/light interfaces.',
-    accent: 'via-neon-fuchsia',
-    glowColor: 'from-neon-fuchsia/10 to-transparent',
+    icon: 'Layers',
+    title: 'Web applications',
+    desc: 'Purpose-built interfaces for dashboards, trackers, and other workflows that need more than a static page.',
   },
   {
-    icon: 'Cpu',
-    title: 'AI-Assisted Development',
-    desc: 'Integrating Large Language Model APIs (Gemini/OpenAI), structuring prompt chains, and speeding up cycles with prompt-efficiency.',
-    accent: 'via-neon-rose',
-    glowColor: 'from-neon-rose/10 to-transparent',
+    icon: 'Code',
+    title: 'Frontend implementation',
+    desc: 'Accessible, responsive React interfaces built from product requirements, wireframes, or established visual designs.',
   },
   {
-    icon: 'Zap',
-    title: 'Automation Solutions',
-    desc: 'Structuring bulk blast programs, Zapier synchronizations, and event-trigger workflows to save businesses manual labor.',
-    accent: 'via-yellow-400',
-    glowColor: 'from-yellow-400/10 to-transparent',
+    icon: 'Database',
+    title: 'Backend and data integration',
+    desc: 'Python or Flask application logic connected to databases and APIs for practical, data-driven features.',
   },
   {
-    icon: 'FileCode',
-    title: 'Portfolio Websites',
-    desc: 'Building premium recruiter-focused portfolios designed to show creative capabilities and capture client leads instantly.',
-    accent: 'via-emerald-400',
-    glowColor: 'from-emerald-400/10 to-transparent',
+    icon: 'PenTool',
+    title: 'UI design and refinement',
+    desc: 'Clear layouts, reusable interface patterns, and detail-focused improvements that make an existing product easier to use.',
   },
   {
-    icon: 'Briefcase',
-    title: 'Business Systems (Bubble.io)',
-    desc: 'Scaffolding high-performance custom CRM systems, checkout flows, and operational dashboards visual-first in Bubble.io.',
-    accent: 'via-blue-400',
-    glowColor: 'from-blue-400/10 to-transparent',
+    icon: 'Wrench',
+    title: 'Workflow tools',
+    desc: 'Internal CRM modules and process automation using Bubble.io, informed by hands-on internship experience.',
   },
+];
+
+export const developmentProcess = [
+  { number: '01', title: 'Discover', desc: 'Understand the people, goals, constraints, and must-have outcomes.' },
+  { number: '02', title: 'Plan', desc: 'Agree on scope, information structure, and a practical technical direction.' },
+  { number: '03', title: 'Design', desc: 'Shape the interface around real tasks, responsive behavior, and accessibility.' },
+  { number: '04', title: 'Build', desc: 'Implement the interface, application logic, and data connections in small steps.' },
+  { number: '05', title: 'Test', desc: 'Check the experience across screen sizes and fix problems before delivery.' },
+  { number: '06', title: 'Deliver', desc: 'Prepare the release, share what was built, and agree on the next improvements.' },
 ];
 
 export const experienceEvents = [
@@ -451,6 +433,12 @@ export const projects = [
       outcome: 'Delivered 100% startup client retention, launching customized low-code relational dashboards 3x faster than classic code.',
     },
   },
+];
+
+export const portfolioHighlights = [
+  { value: String(projects.length), label: 'Projects featured' },
+  { value: String(certifications.length), label: 'Certificates listed' },
+  { value: '2026', label: 'IT graduate' },
 ];
 
 export const projectFilters = [

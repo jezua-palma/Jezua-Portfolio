@@ -6,10 +6,10 @@ const About = () => {
   const age = getAge();
 
   const stats = [
-    { icon: <Code2 className="w-6 h-6 text-neon-cyan" />, ...portfolioHighlights[0] },
-    { icon: <Award className="w-6 h-6 text-neon-violet" />, ...portfolioHighlights[1] },
-    { icon: <Terminal className="w-6 h-6 text-neon-fuchsia" />, number: 'SP Madrid', label: 'Internship Experience' },
-    { icon: <Users className="w-6 h-6 text-neon-rose" />, ...portfolioHighlights[2] }
+    { icon: <Code2 className="w-6 h-6 text-neon-cyan" />, number: portfolioHighlights[0].value, label: portfolioHighlights[0].label },
+    { icon: <Award className="w-6 h-6 text-neon-violet" />, number: portfolioHighlights[1].value, label: portfolioHighlights[1].label },
+    { icon: <Terminal className="w-6 h-6 text-neon-fuchsia" />, number: 'SP Madrid', label: 'Internship experience' },
+    { icon: <Users className="w-6 h-6 text-neon-rose" />, number: portfolioHighlights[2].value, label: portfolioHighlights[2].label }
   ];
 
   return (
@@ -34,13 +34,13 @@ const About = () => {
           {/* Narrative description (Left) */}
           <div className="lg:col-span-7 space-y-6 text-gray-400">
             <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug about-reveal-text">
-              Bridging Elegant Visual Designs with Complex Dynamic Systems
+              Building useful web experiences from the interface to the data.
             </h3>
             <p className="text-sm sm:text-base leading-relaxed about-reveal-text">
-              Hey, I'm <strong className="text-white">Jezua Palma</strong> (Jezua Errol C. Palma). I am a <span className="text-neon-cyan font-medium">{age}-year-old</span> Developer and Designer. I focus heavily on writing clean, highly optimized code while integrating automation and AI systems to simplify workflows.
+              I&apos;m <strong className="text-white">Jezua Palma</strong>, a <span className="text-neon-cyan font-medium">{age}-year-old</span> Full Stack Web Developer. I enjoy turning practical requirements into responsive interfaces and useful application features.
             </p>
             <p className="text-sm sm:text-base leading-relaxed about-reveal-text">
-              Having graduated with a Bachelor's Degree in Information Technology from <strong className="text-white">Laguna State Polytechnic University</strong> (Batch 2026), I have worked across a variety of technologies. From custom software solutions built with Flask and React, to enterprise-ready CRM logic built visual-first using Bubble.io, I love translating abstract business ideas into working production code.
+              I graduated with a Bachelor&apos;s Degree in Information Technology from <strong className="text-white">Laguna State Polytechnic University</strong> in 2026. My work spans React interfaces, Python and Flask applications, database-backed tools, and Bubble.io workflows.
             </p>
 
             {/* Quick Profile Meta glass card */}

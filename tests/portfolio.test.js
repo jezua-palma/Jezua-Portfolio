@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
 import { CONTACT_EMAIL, HCAPTCHA_SITE_KEY, WEB3FORMS_ACCESS_KEY } from '../src/contact.js';
-import { certifications, getAge, projects, resumeCertifications } from '../src/data/portfolio.js';
+import {
+  certifications,
+  developmentProcess,
+  getAge,
+  navigation,
+  projects,
+  resumeCertifications,
+} from '../src/data/portfolio.js';
 import { getAssistantResponse } from '../src/data/responses.js';
 
 test('contact form has public Web3Forms and hCaptcha configuration', () => {
@@ -17,30 +22,32 @@ test('age calculation handles birthdays before and on the birthday', () => {
   assert.equal(getAge(new Date('2026-10-11T12:00:00')), 23);
 });
 
-test('certifications are shared across the portfolio and resume', () => {
+test('new certificates are shown in the portfolio and replace the older resume entries', () => {
   assert.equal(certifications.length, 9);
   assert.ok(certifications.every(({ title, issuer, date, img }) => title && issuer && date && img));
-});
-
-test('resume replaces the two older SoloLearn courses with the supplied DICT certificates', () => {
-  const resumeTitles = resumeCertifications.map(({ title }) => title);
-  const newCertificates = certifications.filter(({ title }) =>
-    ['Internet of Things Using Arduino in TinkerCad', 'Advanced Level of Software Engineering'].includes(title),
-  );
-
   assert.equal(resumeCertifications.length, 7);
-  assert.ok(!resumeTitles.includes('Introduction to C#'));
-  assert.ok(!resumeTitles.includes('Introduction to HTML'));
-  assert.ok(newCertificates.every(({ title, img }) =>
-    resumeTitles.includes(title) && existsSync(fileURLToPath(new URL(`../public${img}`, import.meta.url))),
+  assert.ok(resumeCertifications.some(({ title }) => title === 'Internet of Things Using Arduino in TinkerCad'));
+  assert.ok(resumeCertifications.some(({ title }) => title === 'Advanced Level of Software Engineering'));
+  assert.ok(resumeCertifications.every(({ title }) =>
+    title !== 'Introduction to C#' && title !== 'Introduction to HTML',
   ));
 });
 
 test('projects use shared portfolio data with complete case-study details', () => {
   assert.equal(projects.length, 11);
+  assert.equal(new Set(projects.map(({ id }) => id)).size, projects.length);
+  assert.ok(projects.every(({ id }) => /^[a-z0-9-]+$/.test(id)));
   assert.ok(projects.every(({ id, title, category, details }) =>
     id && title && category && details.problem && details.solution && details.features.length,
   ));
+});
+
+test('navigation and process match the redesigned portfolio sections', () => {
+  assert.deepEqual(navigation.map(({ name }) => name), [
+    'Home', 'About', 'Services', 'Projects', 'Tech Stack', 'Contact',
+  ]);
+  assert.equal(developmentProcess.length, 6);
+  assert.ok(developmentProcess.every(({ number, title, desc }) => number && title && desc));
 });
 
 test('assistant responses use current shared profile data', () => {

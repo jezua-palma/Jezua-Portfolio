@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowDownRight,
@@ -14,13 +13,6 @@ import {
 import { CONTACT_EMAIL } from '../contact';
 import { portfolioHighlights } from '../data/portfolio';
 
-const titles = [
-  'Developer & Designer',
-  'AI-Assisted Developer',
-  'UI/UX Enthusiast',
-  'Full Stack Builder',
-];
-
 const socials = [
   { icon: Code, href: 'https://github.com/jezua-palma', label: 'GitHub' },
   { icon: Briefcase, href: 'https://www.linkedin.com/in/jezua-errol-palma-30b1561bb/', label: 'LinkedIn' },
@@ -29,35 +21,7 @@ const socials = [
   { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
 ];
 
-const Hero = ({ setTheme, isPaused }) => {
-  const [typedTitle, setTypedTitle] = useState(titles[0]);
-  const [titleIdx, setTitleIdx] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    if (isPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
-    const currentTitle = titles[titleIdx];
-    let timer;
-
-    if (!isDeleting && typedTitle === currentTitle) {
-      timer = setTimeout(() => setIsDeleting(true), 2200);
-    } else if (isDeleting && typedTitle.length === 0) {
-      timer = setTimeout(() => {
-        setIsDeleting(false);
-        setTitleIdx((index) => (index + 1) % titles.length);
-      }, 120);
-    } else {
-      timer = setTimeout(() => {
-        setTypedTitle((value) => (
-          isDeleting ? value.slice(0, -1) : currentTitle.slice(0, value.length + 1)
-        ));
-      }, isDeleting ? 32 : 64);
-    }
-
-    return () => clearTimeout(timer);
-  }, [isDeleting, isPaused, titleIdx, typedTitle]);
-
+const Hero = ({ setTheme }) => {
   const handleScrollToSection = (event, selector) => {
     event.preventDefault();
     const target = document.querySelector(selector);
@@ -106,7 +70,7 @@ const Hero = ({ setTheme, isPaused }) => {
 
           <div className="hero-role" aria-live="polite">
             <span className="hero-role-line" />
-            <p>{typedTitle}<span className="hero-caret" aria-hidden="true" /></p>
+            <p>Full Stack Web Developer</p>
           </div>
 
           <motion.p
@@ -115,9 +79,9 @@ const Hero = ({ setTheme, isPaused }) => {
             transition={{ duration: 0.7, delay: 0.24 }}
             className="hero-description"
           >
-            Passionate Developer & Designer and low-code expert creating premium system architectures.
-            Leveraging advanced AI tools and prompt engineering to deliver elegant, secure, and
-            lightning-fast web services that drive business growth.
+            I build responsive websites and web applications across frontend interfaces,
+            backend logic, and data. I focus on clear interactions, accessible layouts,
+            and maintainable implementation.
           </motion.p>
 
           <div className="hero-trust-metrics" aria-label="Portfolio highlights">
@@ -201,7 +165,7 @@ const Hero = ({ setTheme, isPaused }) => {
             />
             <div className="hero-photo-wash" aria-hidden="true" />
             <div className="hero-photo-caption">
-              <span>Developer &amp; Designer</span>
+              <span>Full Stack Web Developer</span>
               <ArrowDownRight size={19} aria-hidden="true" />
             </div>
           </div>
