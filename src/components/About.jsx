@@ -13,18 +13,19 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="relative py-16 sm:py-20 lg:py-24 overflow-hidden border-t border-white/5">
+    <section id="about" className="about-dashboard relative py-16 sm:py-20 lg:py-24 overflow-hidden border-t border-white/5">
       <div className="glow-sphere w-[300px] h-[300px] bg-neon-violet/10 top-1/3 left-1/4" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Title */}
         <div className="text-center mb-12 sm:mb-16 about-reveal-text">
+          <p className="section-kicker">About / 04</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            About <span className="gradient-text">Me</span>
+            Hi, I&apos;m Jezua.
           </h2>
-          <div className="mt-2 text-sm text-gray-500 font-mono uppercase">
-            GET TO KNOW THE DEVELOPER BEHIND THE SCREENS
+          <div className="mt-3 text-sm text-gray-400">
+            I build the systems and interfaces behind useful everyday tools.
           </div>
           <div className="w-16 h-1 bg-gradient-to-r from-neon-cyan to-neon-violet mx-auto mt-4 rounded-full" />
         </div>

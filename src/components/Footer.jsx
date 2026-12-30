@@ -65,7 +65,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative border-t border-white/5 bg-[#030014]/80 py-12 overflow-hidden">
+    <footer className="portfolio-footer relative border-t border-white/5 py-12 overflow-hidden">
       {/* Background radial highlight */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[300px] h-[150px] bg-neon-indigo/10 blur-[100px] rounded-full pointer-events-none" />
 

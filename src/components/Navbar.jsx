@@ -1,38 +1,40 @@
 import { useEffect, useState } from 'react';
-import { Code2, Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { CONTACT_EMAIL } from '../contact';
 import { navigation } from '../data/portfolio';
+
+const socialLinks = [
+  { label: 'GitHub', initials: 'GH', href: 'https://github.com/jezua-palma' },
+  { label: 'LinkedIn', initials: 'in', href: 'https://www.linkedin.com/in/jezua-errol-palma-30b1561bb/' },
+  { label: 'Facebook', initials: 'f', href: 'https://www.facebook.com/jezua.palma' },
+  { label: 'Instagram', initials: 'ig', href: 'https://www.instagram.com/jezua.errol_/' },
+];
 
 const Navbar = ({ theme, setTheme, isProjectRoute = false }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     let frameId = 0;
-    const updateScrollState = () => {
+    const updateActiveSection = () => {
       frameId = 0;
-      setIsScrolled(window.scrollY > 12);
+      if (theme !== 'dark-dashboard' || isProjectRoute) return;
 
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0);
+      const currentSection = navigation.find(({ href }) => {
+        const element = document.querySelector(href);
+        if (!element) return false;
+        const bounds = element.getBoundingClientRect();
+        return bounds.top <= 180 && bounds.bottom > 180;
+      });
 
-      if (theme === 'dark-dashboard' && !isProjectRoute) {
-        const currentSection = navigation.find(({ href }) => {
-          const element = document.querySelector(href);
-          if (!element) return false;
-          const bounds = element.getBoundingClientRect();
-          return bounds.top <= 150 && bounds.bottom > 150;
-        });
-        if (currentSection) setActiveSection(currentSection.href.slice(1));
-      }
+      if (currentSection) setActiveSection(currentSection.href.slice(1));
     };
 
     const handleScroll = () => {
-      if (!frameId) frameId = requestAnimationFrame(updateScrollState);
+      if (!frameId) frameId = requestAnimationFrame(updateActiveSection);
     };
 
-    updateScrollState();
+    updateActiveSection();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -49,119 +51,127 @@ const Navbar = ({ theme, setTheme, isProjectRoute = false }) => {
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [isOpen]);
 
-  const handleClick = (event, href) => {
+  const handleSectionClick = (event, href) => {
     event.preventDefault();
     setIsOpen(false);
-    const target = document.querySelector(href);
     if (theme === 'white-cv') {
       setTheme('dark-dashboard');
       window.setTimeout(() => {
-        const cvTarget = document.querySelector(href);
-        if (cvTarget) cvTarget.scrollIntoView({ behavior: 'smooth' });
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
         else window.location.href = `/${href}`;
-      }, 100);
+      }, 120);
       return;
     }
+
+    const target = document.querySelector(href);
     if (target) target.scrollIntoView({ behavior: 'smooth' });
     else window.location.href = `/${href}`;
   };
 
+  const toggleCv = () => {
+    setIsOpen(false);
+    setTheme(theme === 'dark-dashboard' ? 'white-cv' : 'dark-dashboard');
+  };
+
   return (
-    <nav
-      className={`site-nav no-print ${isScrolled || theme === 'white-cv' ? 'site-nav-scrolled' : ''}`}
-      aria-label="Main navigation"
-    >
-      {theme === 'dark-dashboard' && !isProjectRoute && (
-        <div
-          className="scroll-progress"
-          role="progressbar"
-          aria-label="Page scroll progress"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow={Math.round(scrollProgress)}
-        >
-          <span style={{ transform: `scaleX(${scrollProgress / 100})` }} />
-        </div>
-      )}
-      <div className="site-nav-inner">
+    <>
+      <header className="mobile-topbar no-print">
         <a
           href={isProjectRoute ? '/#home' : '#home'}
-          onClick={(event) => handleClick(event, '#home')}
-          className="site-brand"
+          onClick={(event) => handleSectionClick(event, '#home')}
+          className="mobile-topbar-brand"
           aria-label="Jezua Palma, home"
         >
-          <span className="site-brand-mark" aria-hidden="true"><Code2 size={18} /></span>
+          <img src="/assets/profile.jpg?v=20260605" alt="" />
           <span>Jezua Palma</span>
         </a>
+        <div className="mobile-topbar-actions">
+          <button type="button" className="sidebar-cv-toggle" onClick={toggleCv}>
+            {theme === 'dark-dashboard' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+            <span>{theme === 'dark-dashboard' ? 'CV' : 'Portfolio'}</span>
+          </button>
+          <button
+            type="button"
+            className="sidebar-menu-toggle"
+            aria-label={isOpen ? 'Close portfolio navigation' : 'Open portfolio navigation'}
+            aria-expanded={isOpen}
+            aria-controls="portfolio-sidebar-navigation"
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </header>
 
-        {theme === 'dark-dashboard' && !isProjectRoute && (
-          <div className="site-nav-links">
-            {navigation.map((item) => (
+      <aside className={`portfolio-sidebar no-print${isOpen ? ' is-open' : ''}`}>
+        <div className="sidebar-profile">
+          <a
+            href={isProjectRoute ? '/#home' : '#home'}
+            onClick={(event) => handleSectionClick(event, '#home')}
+            className="sidebar-profile-link"
+            aria-label="Jezua Palma, home"
+          >
+            <img className="sidebar-profile-photo" src="/assets/profile.jpg?v=20260605" alt="Jezua Palma" />
+            <span className="sidebar-profile-name">Jezua Palma</span>
+          </a>
+          <span className="sidebar-profile-role">Full Stack Web Developer</span>
+          <span className="sidebar-profile-location">Siniloan, Laguna · Philippines</span>
+
+          <div className="sidebar-socials" aria-label="Social profiles">
+            {socialLinks.map((social) => (
               <a
-                key={item.href}
-                href={item.href}
-                onClick={(event) => handleClick(event, item.href)}
-                className={activeSection === item.href.slice(1) ? 'active' : ''}
-                aria-current={activeSection === item.href.slice(1) ? 'location' : undefined}
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.label}
+                title={social.label}
               >
-                {item.name}
+                {social.initials}
               </a>
             ))}
           </div>
-        )}
-
-        <div className="site-nav-actions">
-          <a
-            href={isProjectRoute ? '/#contact' : '#contact'}
-            className="hire-cta"
-            onClick={(event) => handleClick(event, '#contact')}
-          >
-            Hire Me <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-          <button
-            type="button"
-            onClick={() => setTheme(theme === 'dark-dashboard' ? 'white-cv' : 'dark-dashboard')}
-            className="theme-toggle"
-            aria-label={theme === 'dark-dashboard' ? 'Switch to Printable CV' : 'Switch to dark dashboard'}
-            title={theme === 'dark-dashboard' ? 'Switch to Printable CV' : 'Switch to dark dashboard'}
-          >
-            {theme === 'dark-dashboard' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          {theme === 'dark-dashboard' && !isProjectRoute && (
-            <button
-              type="button"
-              onClick={() => setIsOpen((open) => !open)}
-              className="mobile-menu-toggle"
-              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={isOpen}
-              aria-controls="mobile-navigation"
-            >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          )}
         </div>
-      </div>
 
-      {theme === 'dark-dashboard' && !isProjectRoute && (
-        <div
-          id="mobile-navigation"
-          className={`mobile-navigation ${isOpen ? 'is-open' : ''}`}
-          aria-hidden={!isOpen}
-          inert={!isOpen}
-        >
-          {navigation.map((item) => (
+        <nav id="portfolio-sidebar-navigation" className="sidebar-navigation" aria-label="Portfolio sections" inert={!isOpen && typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches}>
+          {navigation.map((item, index) => (
             <a
               key={item.href}
-              href={item.href}
-              onClick={(event) => handleClick(event, item.href)}
-              className={activeSection === item.href.slice(1) ? 'active' : ''}
+              href={isProjectRoute ? `/${item.href}` : item.href}
+              onClick={(event) => handleSectionClick(event, item.href)}
+              className={`sidebar-navigation-link${activeSection === item.href.slice(1) ? ' is-active' : ''}${index === 0 || item.href === '#about' ? ' sidebar-navigation-break' : ''}`}
+              aria-current={activeSection === item.href.slice(1) ? 'location' : undefined}
             >
-              {item.name}
+              <span className="sidebar-navigation-index">{String(index + 1).padStart(2, '0')}</span>
+              <span>{item.name}</span>
+              <ArrowUpRight className="sidebar-navigation-arrow" size={15} aria-hidden="true" />
             </a>
           ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <a className="sidebar-contact-link" href={`mailto:${CONTACT_EMAIL}`}>
+            <span>Have a project in mind?</span>
+            <strong>Let&apos;s talk <ArrowUpRight size={15} aria-hidden="true" /></strong>
+          </a>
+          <button type="button" className="sidebar-cv-button" onClick={toggleCv}>
+            {theme === 'dark-dashboard' ? <Sun size={16} aria-hidden="true" /> : <ArrowLeft size={16} aria-hidden="true" />}
+            {theme === 'dark-dashboard' ? 'View printable CV' : 'Back to portfolio'}
+          </button>
+          <p>© {new Date().getFullYear()} Jezua Palma</p>
         </div>
+      </aside>
+
+      {isOpen && (
+        <button
+          type="button"
+          className="sidebar-mobile-backdrop no-print"
+          aria-label="Close portfolio navigation"
+          onClick={() => setIsOpen(false)}
+        />
       )}
-    </nav>
+    </>
   );
 };
 

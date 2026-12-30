@@ -1,187 +1,150 @@
 import { motion } from 'framer-motion';
-import {
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  Briefcase,
-  Camera,
-  Code,
-  FileText,
-  Mail,
-  UsersRound,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Briefcase, Code2, Database, Layers, MapPin } from 'lucide-react';
 import { CONTACT_EMAIL } from '../contact';
-import { portfolioHighlights } from '../data/portfolio';
+import { projects, services } from '../data/portfolio';
 
-const socials = [
-  { icon: Code, href: 'https://github.com/jezua-palma', label: 'GitHub' },
-  { icon: Briefcase, href: 'https://www.linkedin.com/in/jezua-errol-palma-30b1561bb/', label: 'LinkedIn' },
-  { icon: UsersRound, href: 'https://www.facebook.com/jezua.palma', label: 'Facebook' },
-  { icon: Camera, href: 'https://www.instagram.com/jezua.errol_/', label: 'Instagram' },
-  { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
-];
+const tools = ['React', 'JavaScript', 'Python', 'Flask', 'MySQL', 'Bubble.io'];
 
-const Hero = ({ setTheme }) => {
-  const handleScrollToSection = (event, selector) => {
+const Hero = () => {
+  const featuredProject = projects[0];
+
+  const scrollToSection = (event, selector) => {
     event.preventDefault();
     const target = document.querySelector(selector);
-    if (!target) return;
-
-    window.scrollTo({
-      top: target.getBoundingClientRect().top + window.scrollY - 80,
-      behavior: 'smooth',
-    });
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="hero-editorial relative flex items-center overflow-hidden">
-      <div className="hero-atmosphere" aria-hidden="true">
-        <span className="hero-orb hero-orb-one" />
-        <span className="hero-orb hero-orb-two" />
-        <span className="hero-grid" />
+    <section id="home" className="dashboard-hero">
+      <header className="dashboard-intro">
+        <div className="dashboard-intro-topline">
+          <p className="dashboard-eyebrow">Portfolio / 2026</p>
+          <span className="availability-pill"><span /> Open to opportunities</span>
+        </div>
+        <h1>Useful software, <span>thoughtfully built.</span></h1>
+        <p className="dashboard-intro-copy">
+          I&apos;m Jezua Palma, a Full Stack Web Developer building responsive websites
+          and applications across the interface, backend, and data.
+        </p>
+        <div className="dashboard-intro-actions">
+          <a href="#projects" onClick={(event) => scrollToSection(event, '#projects')} className="dashboard-primary-link">
+            Explore projects <ArrowRight size={17} aria-hidden="true" />
+          </a>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="dashboard-text-link">
+            Start a conversation <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </header>
+
+      <div className="dashboard-tools-strip" aria-label="Tools I work with">
+        <div className="tools-strip-label">
+          <span>Tools &amp; practice</span>
+          <strong>What I work with</strong>
+        </div>
+        <div className="tools-strip-list">
+          {tools.map((tool) => <span key={tool}>{tool}</span>)}
+        </div>
       </div>
 
-      <div className="hero-layout relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-16 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-10 lg:pb-20 lg:pt-14">
-        <div className="hero-copy flex flex-col items-center text-center lg:items-start lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="hero-status"
-          >
-            <span className="hero-status-dot" />
-            Available for Freelance & Full-time Hire
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08 }}
-            className="hero-name-wrap"
-          >
-            <p className="hero-eyebrow">I&apos;m</p>
-            <h1 className="hero-name">
-              <span>Jezua</span>
-              <span className="hero-name-second">
-                Palma<span className="hero-name-period">.</span>
-              </span>
-            </h1>
-          </motion.div>
-
-          <div className="hero-role" aria-live="polite">
-            <span className="hero-role-line" />
-            <p>Full Stack Web Developer</p>
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.24 }}
-            className="hero-description"
-          >
-            I build responsive websites and web applications across frontend interfaces,
-            backend logic, and data. I focus on clear interactions, accessible layouts,
-            and maintainable implementation.
-          </motion.p>
-
-          <div className="hero-trust-metrics" aria-label="Portfolio highlights">
-            {portfolioHighlights.map((item, index) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.32 + index * 0.08 }}
-              >
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.48 }}
-            className="hero-actions"
-          >
-            <a
-              href="#projects"
-              onClick={(event) => handleScrollToSection(event, '#projects')}
-              className="hero-primary-cta"
-            >
-              View Projects
-              <ArrowRight size={17} aria-hidden="true" />
-            </a>
-            <button
-              type="button"
-              onClick={() => setTheme?.('white-cv')}
-              className="hero-secondary-cta"
-            >
-              <FileText size={17} aria-hidden="true" />
-              Download CV
-            </button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.58 }}
-            className="hero-socials"
-            aria-label="Social profiles"
-          >
-            {socials.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target={label === 'Email' ? undefined : '_blank'}
-                rel={label === 'Email' ? undefined : 'noreferrer'}
-                aria-label={label}
-                title={label}
-              >
-                <Icon size={17} aria-hidden="true" />
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={(event) => handleScrollToSection(event, '#contact')}
-              className="hero-contact-link"
-            >
-              Contact Me <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.16 }}
-          className="hero-portrait-scene"
+      <div className="hero-bento-grid">
+        <motion.article
+          className="bento-card profile-bento-card"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
         >
-          <div className="hero-portrait-frame">
-            <img
-              src="/assets/profile.jpg?v=20260605"
-              alt="Jezua Palma"
-              fetchPriority="high"
-            />
-            <div className="hero-photo-wash" aria-hidden="true" />
-            <div className="hero-photo-caption">
-              <span>Full Stack Web Developer</span>
-              <ArrowDownRight size={19} aria-hidden="true" />
+          <div className="profile-bento-photo-wrap">
+            <img src="/assets/profile.jpg?v=20260605" alt="Jezua Palma" className="profile-bento-photo" />
+            <span className="profile-photo-status" aria-label="Available for opportunities" />
+          </div>
+          <p className="bento-card-kicker">Hi, I&apos;m</p>
+          <h2>Jezua Palma</h2>
+          <p className="profile-bento-role">Full Stack Web Developer</p>
+          <div className="profile-bento-location"><MapPin size={14} aria-hidden="true" /> Siniloan, Laguna, Philippines</div>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="profile-bento-email">
+            Get in touch <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </motion.article>
+
+        <motion.article
+          className="bento-card featured-work-bento"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.06 }}
+        >
+          <div className="bento-card-heading">
+            <span className="bento-icon"><Layers size={17} aria-hidden="true" /></span>
+            <div>
+              <p className="bento-card-kicker">Selected project</p>
+              <h2>{featuredProject.title}</h2>
+            </div>
+            <span className="bento-card-index">01</span>
+          </div>
+          <p className="featured-work-description">{featuredProject.desc}</p>
+          <div className="featured-project-art" aria-hidden="true">
+            <div className="project-art-window">
+              <div className="project-art-toolbar"><i /><i /><i /><span>PROJECT / {featuredProject.category.toUpperCase()}</span></div>
+              <strong>{featuredProject.title}</strong>
+              <span className="project-art-rule" />
+              <div className="project-art-tags">
+                {featuredProject.tech.slice(0, 3).map((tech) => <span key={tech}>{tech}</span>)}
+              </div>
             </div>
           </div>
+          <div className="bento-card-actions">
+            <a href={`/projects/${featuredProject.id}`} className="bento-card-link">
+              Read the case study <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <span className="bento-card-note">A closer look at the build</span>
+          </div>
+        </motion.article>
 
-          <div className="hero-glass-note">
-            <span className="hero-glass-note-icon" aria-hidden="true">JP</span>
-            <span>
-              <strong>Full Stack Web Developer</strong>
-              <small>UI/UX Enthusiast</small>
-            </span>
+        <motion.article
+          className="bento-card focus-bento-card"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.12 }}
+        >
+          <div className="bento-card-heading">
+            <span className="bento-icon"><Code2 size={17} aria-hidden="true" /></span>
+            <div>
+              <p className="bento-card-kicker">Focus</p>
+              <h2>From the UI to the data.</h2>
+            </div>
           </div>
-          <div className="hero-floating-label" aria-hidden="true">
-            <span>AI</span> AI &amp; Automation
+          <div className="focus-illustration" aria-hidden="true">
+            <div className="focus-illustration-core"><Code2 size={32} /></div>
+            <span className="focus-orbit focus-orbit-one"><Layers size={16} /></span>
+            <span className="focus-orbit focus-orbit-two"><Database size={16} /></span>
           </div>
-          <span className="hero-visual-index" aria-hidden="true">01</span>
-        </motion.div>
+          <p className="focus-bento-copy">Responsive interfaces, application logic, and practical integrations—designed to work together.</p>
+        </motion.article>
+
+        <motion.article
+          className="bento-card services-bento-card"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.18 }}
+        >
+          <div className="bento-card-heading">
+            <span className="bento-icon"><Briefcase size={17} aria-hidden="true" /></span>
+            <div>
+              <p className="bento-card-kicker">Services</p>
+              <h2>Ways I can help</h2>
+            </div>
+          </div>
+          <ul className="bento-services-list">
+            {services.slice(0, 4).map((service, index) => (
+              <li key={service.title}>
+                <span>{service.title}</span>
+                <span className="bento-service-index">{String(index + 1).padStart(2, '0')}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="#services" onClick={(event) => scrollToSection(event, '#services')} className="bento-card-link">
+            See all services <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </motion.article>
       </div>
     </section>
   );

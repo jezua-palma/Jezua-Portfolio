@@ -2,9 +2,9 @@ export const BIRTH_DATE = '2003-10-11';
 
 export const navigation = [
   { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Services', href: '#services' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Services', href: '#services' },
+  { name: 'About', href: '#about' },
   { name: 'Tech Stack', href: '#skills' },
   { name: 'Contact', href: '#contact' },
 ];

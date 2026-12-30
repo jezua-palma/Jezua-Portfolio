@@ -44,7 +44,7 @@ test('projects use shared portfolio data with complete case-study details', () =
 
 test('navigation and process match the redesigned portfolio sections', () => {
   assert.deepEqual(navigation.map(({ name }) => name), [
-    'Home', 'About', 'Services', 'Projects', 'Tech Stack', 'Contact',
+    'Home', 'Projects', 'Services', 'About', 'Tech Stack', 'Contact',
   ]);
   assert.equal(developmentProcess.length, 6);
   assert.ok(developmentProcess.every(({ number, title, desc }) => number && title && desc));

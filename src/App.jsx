@@ -72,9 +72,11 @@ function App() {
             transition={{ duration: 0.2 }}
           >
             <Navbar theme={theme} setTheme={setTheme} isProjectRoute={Boolean(projectRouteId)} />
-            <main className="pt-20">
-              <PrintableCV />
-            </main>
+            <div className="portfolio-content portfolio-content-cv">
+              <main>
+                <PrintableCV />
+              </main>
+            </div>
           </motion.div>
         ) : (
           <motion.div
@@ -86,27 +88,29 @@ function App() {
             className="min-h-screen"
           >
             <Navbar theme={theme} setTheme={setTheme} isProjectRoute={Boolean(projectRouteId)} />
-            {projectRouteId ? (
-              <>
-                <ProjectCaseStudy projectId={projectRouteId} />
-                <Footer />
-              </>
-            ) : (
-              <>
-                <main>
-                  <Hero setTheme={setTheme} isPaused={aiAssistantActive} />
-                  <About isPaused={aiAssistantActive} />
-                  <Services />
-                  <Projects />
-                  <Skills isPaused={aiAssistantActive} />
-                  <Process />
-                  <Experience />
-                  <Certificates />
-                  <Contact />
-                </main>
-                <Footer />
-              </>
-            )}
+            <div className={`portfolio-content${projectRouteId ? ' portfolio-content-case-study' : ''}`}>
+              {projectRouteId ? (
+                <>
+                  <ProjectCaseStudy projectId={projectRouteId} />
+                  <Footer />
+                </>
+              ) : (
+                <>
+                  <main>
+                    <Hero />
+                    <Projects />
+                    <Services />
+                    <About />
+                    <Skills />
+                    <Process />
+                    <Experience />
+                    <Certificates />
+                    <Contact />
+                  </main>
+                  <Footer />
+                </>
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
