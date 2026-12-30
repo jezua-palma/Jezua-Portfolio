@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Download, Award, ChevronLeft, ChevronRight, X, ExternalLink } from 'lucide-react';
 import { certifications } from '../data/portfolio';
@@ -8,7 +8,6 @@ const Certificates = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [lightboxImg, setLightboxImg] = useState(null);
   const [direction, setDirection] = useState(0); // -1 for left, 1 for right
-  const [isPaused, setIsPaused] = useState(false);
   const lightboxRef = useRef(null);
   useDialogAccessibility(Boolean(lightboxImg), () => setLightboxImg(null), lightboxRef);
   const certs = certifications;
@@ -51,41 +50,24 @@ const Certificates = () => {
     setCurrentIndex(index);
   };
 
-  useEffect(() => {
-    if (isPaused || lightboxImg) return;
-    const interval = setInterval(() => {
-      setDirection(1);
-      setCurrentIndex((prev) => (prev + 1) % certs.length);
-    }, 4500);
-    return () => clearInterval(interval);
-  }, [isPaused, lightboxImg, certs.length]);
-
   return (
-    <section id="certificates" className="relative py-16 sm:py-20 lg:py-24 border-t border-white/5 overflow-hidden">
+    <section id="certificates" className="credentials-page profile-subpage">
       <div className="glow-sphere w-[350px] h-[350px] bg-neon-cyan/5 top-10 right-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="credentials-page-inner">
         
         {/* Title */}
         <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Credentials & <span className="gradient-text">Certificates</span>
-          </h2>
-          <div className="mt-2 text-sm text-gray-500 font-mono">
-            VERIFIED INDUSTRY SKILLS AND SPECIALIZATIONS
-          </div>
-          <div className="w-16 h-1 bg-gradient-to-r from-neon-cyan to-neon-violet mx-auto mt-4 rounded-full" />
+          <p className="section-kicker">Credentials / 04</p>
+          <h1>Certificates and continued learning.</h1>
+          <p>Training and certificates that support my work across software and design.</p>
         </div>
 
         {/* Certificate Display Slider Row */}
         <div className="max-w-4xl mx-auto relative group px-6 sm:px-12">
           
           {/* Main Slide Card Container */}
-          <div 
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="glass-panel rounded-3xl border border-white/10 overflow-hidden relative shadow-2xl p-6 sm:p-8 min-h-[360px] flex items-center"
-          >
+          <div className="credentials-slide glass-panel rounded-3xl border border-white/10 overflow-hidden relative shadow-2xl p-6 sm:p-8 min-h-[360px] flex items-center">
             
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
@@ -176,14 +158,14 @@ const Certificates = () => {
           <button
             onClick={handlePrev}
             className="absolute left-[-10px] sm:left-[-20px] top-1/2 -translate-y-1/2 p-3 rounded-full bg-[#0b0825]/90 border border-white/10 text-gray-400 hover:text-white shadow-xl hover:scale-105 active:scale-95 transition-all z-20"
-            aria-label="Previous Slide"
+            aria-label="Previous certificate"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={handleNext}
             className="absolute right-[-10px] sm:right-[-20px] top-1/2 -translate-y-1/2 p-3 rounded-full bg-[#0b0825]/90 border border-white/10 text-gray-400 hover:text-white shadow-xl hover:scale-105 active:scale-95 transition-all z-20"
-            aria-label="Next Slide"
+            aria-label="Next certificate"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

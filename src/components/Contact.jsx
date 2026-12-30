@@ -196,7 +196,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="relative py-24 border-t border-white/5 overflow-hidden">
+    <section id="contact" className="contact-page">
       <div className="glow-sphere w-[500px] h-[500px] bg-neon-indigo/5 top-20 right-10" />
 
       {/* Global Status Toast Alert */}
@@ -237,38 +237,30 @@ const Contact = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Title */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Let's Work <span className="gradient-text">Together</span>
-          </h2>
-          <div className="mt-2 text-sm text-gray-500 font-mono">
-            GET IN TOUCH FOR JOB APPLICATIONS OR FREELANCE
-          </div>
-          <div className="w-16 h-1 bg-gradient-to-r from-neon-cyan to-neon-violet mx-auto mt-4 rounded-full" />
+        <div className="contact-page-heading">
+          <p className="section-kicker">Contact / 06</p>
+          <h1>Let&apos;s discuss what you need.</h1>
+          <p>For a full-time opportunity, a freelance project, or a practical collaboration.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="contact-page-layout">
           
           {/* Quick Contact Info Cards (Left) */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="contact-details-column">
             
             {/* Availability Widget */}
-            <div className="glass-panel p-6 rounded-2xl border border-white/5 relative overflow-hidden group select-none">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent" />
+            <div className="contact-availability glass-panel select-none">
               <div className="flex items-center space-x-4">
-                <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                </span>
+                <span className="contact-status-dot" aria-hidden="true" />
                 <div>
-                  <h4 className="text-sm font-extrabold text-white leading-tight">Current Availability</h4>
-                  <p className="text-xs text-gray-500 mt-0.5 leading-normal">Open to full-time engineering and visual custom systems inquiries.</p>
+                  <h2>Availability</h2>
+                  <p>Open to full-time opportunities and selected freelance projects.</p>
                 </div>
               </div>
             </div>
 
             {/* Direct Channels */}
-            <div className="glass-panel p-6 rounded-2xl border border-white/5 space-y-6">
+            <div className="contact-channels glass-panel">
               
               {/* Mail */}
               <div className="flex items-start space-x-4 group">
@@ -317,8 +309,8 @@ const Contact = () => {
           </div>
 
           {/* Interactive Form Panel (Right) */}
-          <div className="lg:col-span-7">
-            <div className="glass-panel p-8 rounded-2xl border border-white/5 shadow-xl relative">
+          <div className="contact-form-column">
+            <div className="contact-form-panel glass-panel">
               <form onSubmit={handleSubmit} className="min-w-0 space-y-6">
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -389,7 +381,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Describe your project, timeline, or open role..."
-                    rows="6"
+                    rows="4"
                     className="w-full glass-input resize-none"
                     required
                   ></textarea>

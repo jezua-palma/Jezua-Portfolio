@@ -33,7 +33,7 @@ const ProjectCaseStudy = ({ projectId }) => {
   return (
     <main className="case-study-page">
       <div className="case-study-inner">
-        <a className="case-study-back" href="/#projects">
+        <a className="case-study-back" href="/projects">
           <ArrowLeft size={17} aria-hidden="true" />
           All projects
         </a>
@@ -107,7 +107,7 @@ const ProjectCaseStudy = ({ projectId }) => {
 
         <footer className="case-study-footer">
           <p>Have a project with a similar challenge?</p>
-          <a href="/#contact">Let’s talk <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href="/contact">Let’s talk <ArrowUpRight size={17} aria-hidden="true" /></a>
         </footer>
       </div>
     </main>

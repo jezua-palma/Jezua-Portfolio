@@ -1,12 +1,26 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Sparkles, X, Terminal, Award, TrendingUp, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Sparkles,
+  X,
+  Terminal,
+  Award,
+  TrendingUp,
+} from 'lucide-react';
 import useDialogAccessibility from '../hooks/useDialogAccessibility';
 import { projectFilters, projects } from '../data/portfolio';
 
 const Projects = () => {
   const [filter, setFilter] = useState('all');
+  const [currentPage, setCurrentPage] = useState(0);
+  const [pageSize, setPageSize] = useState(() => (
+    window.innerWidth <= 680 ? 1 : window.innerWidth <= 1023 ? 2 : 4
+  ));
   const [activeModal, setActiveModal] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
   const modalRef = useRef(null);
@@ -15,22 +29,32 @@ const Projects = () => {
   const filteredProjects = projects.filter(
     (p) => filter === 'all' || p.category === filter
   );
+  const pageCount = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
+  const pageStart = currentPage * pageSize;
+  const visibleProjects = filteredProjects.slice(pageStart, pageStart + pageSize);
+
+  useEffect(() => {
+    const updatePageSize = () => {
+      const nextPageSize = window.innerWidth <= 680 ? 1 : window.innerWidth <= 1023 ? 2 : 4;
+      setPageSize((currentSize) => (currentSize === nextPageSize ? currentSize : nextPageSize));
+      setCurrentPage(0);
+    };
+
+    window.addEventListener('resize', updatePageSize);
+    return () => window.removeEventListener('resize', updatePageSize);
+  }, []);
 
   return (
-    <section id="projects" className={`projects-editorial relative py-16 sm:py-20 lg:py-24 border-t border-white/5 overflow-hidden ${activeModal ? 'z-50' : 'z-10'}`}>
+    <section id="projects" className={`projects-page projects-editorial${activeModal ? ' z-50' : ''}`}>
       <div className="glow-sphere w-[500px] h-[500px] bg-neon-cyan/5 -bottom-20 -left-20" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="project-page-inner">
         
         {/* Title */}
         <div className="text-center mb-12 sm:mb-16">
           <p className="section-kicker">Selected work / 03</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Projects with a <span className="gradient-text">purpose.</span>
-          </h2>
-          <div className="mt-3 text-sm text-gray-400">
-            A selection of applications and interfaces built around practical problems.
-          </div>
+          <h1>Selected projects.</h1>
+          <p>Web applications and interfaces built to solve practical problems.</p>
         </div>
 
         {/* Filter Buttons */}
@@ -38,7 +62,10 @@ const Projects = () => {
           {projectFilters.map((opt) => (
             <button
               key={opt.id}
-              onClick={() => setFilter(opt.id)}
+              onClick={() => {
+                setFilter(opt.id);
+                setCurrentPage(0);
+              }}
               className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-all duration-300 ${
                 filter === opt.id
                   ? 'bg-white/5 border-neon-cyan text-white shadow-[0_0_15px_rgba(0,240,255,0.1)]'
@@ -51,9 +78,9 @@ const Projects = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="project-results-grid" aria-live="polite">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((proj, index) => (
+            {visibleProjects.map((proj, index) => (
               <motion.div
                 key={proj.id}
                 layout
@@ -61,11 +88,11 @@ const Projects = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.3 }}
-                className={`flex flex-col h-full ${index === 0 ? 'project-showcase-featured' : ''}`}
+                className="flex flex-col h-full"
               >
                 <article className="project-showcase-card group flex flex-col h-full relative glass-panel border border-white/5 overflow-hidden rounded-2xl">
                   <div className="project-card-visual" aria-hidden="true">
-                    <span className="project-card-index">PROJECT / {String(index + 1).padStart(2, '0')}</span>
+                    <span className="project-card-index">PROJECT / {String(pageStart + index + 1).padStart(2, '0')}</span>
                     <span className="project-card-category">
                       {proj.category === 'ai' && <Sparkles size={14} />}
                       {proj.category}
@@ -135,6 +162,30 @@ const Projects = () => {
               </motion.div>
             ))}
           </AnimatePresence>
+        </div>
+
+        <div className="project-pagination">
+          <button
+            type="button"
+            onClick={() => setCurrentPage((page) => (page - 1 + pageCount) % pageCount)}
+            aria-label="Previous projects"
+            disabled={pageCount <= 1}
+          >
+            <ChevronLeft size={16} aria-hidden="true" />
+            Previous
+          </button>
+          <span aria-live="polite">
+            Showing {pageStart + 1}–{Math.min(pageStart + pageSize, filteredProjects.length)} of {filteredProjects.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => setCurrentPage((page) => (page + 1) % pageCount)}
+            aria-label="Next projects"
+            disabled={pageCount <= 1}
+          >
+            Next
+            <ChevronRight size={16} aria-hidden="true" />
+          </button>
         </div>
 
         {/* Showcase Modal */}

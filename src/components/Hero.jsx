@@ -5,13 +5,12 @@ import { projects, services } from '../data/portfolio';
 
 const tools = ['React', 'JavaScript', 'Python', 'Flask', 'MySQL', 'Bubble.io'];
 
-const Hero = () => {
+const Hero = ({ onNavigate }) => {
   const featuredProject = projects[0];
 
-  const scrollToSection = (event, selector) => {
+  const navigate = (event, path) => {
     event.preventDefault();
-    const target = document.querySelector(selector);
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    onNavigate(path);
   };
 
   return (
@@ -27,7 +26,7 @@ const Hero = () => {
           and applications across the interface, backend, and data.
         </p>
         <div className="dashboard-intro-actions">
-          <a href="#projects" onClick={(event) => scrollToSection(event, '#projects')} className="dashboard-primary-link">
+          <a href="/projects" onClick={(event) => navigate(event, '/projects')} className="dashboard-primary-link">
             Explore projects <ArrowRight size={17} aria-hidden="true" />
           </a>
           <a href={`mailto:${CONTACT_EMAIL}`} className="dashboard-text-link">
@@ -141,7 +140,7 @@ const Hero = () => {
               </li>
             ))}
           </ul>
-          <a href="#services" onClick={(event) => scrollToSection(event, '#services')} className="bento-card-link">
+          <a href="/services" onClick={(event) => navigate(event, '/services')} className="bento-card-link">
             See all services <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </motion.article>

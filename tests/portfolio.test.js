@@ -8,6 +8,7 @@ import {
   navigation,
   projects,
   resumeCertifications,
+  techStackItems,
 } from '../src/data/portfolio.js';
 import { getAssistantResponse } from '../src/data/responses.js';
 
@@ -46,8 +47,19 @@ test('navigation and process match the redesigned portfolio sections', () => {
   assert.deepEqual(navigation.map(({ name }) => name), [
     'Home', 'Projects', 'Services', 'About', 'Tech Stack', 'Contact',
   ]);
+  assert.deepEqual(navigation.map(({ href }) => href), [
+    '/', '/projects', '/services', '/about', '/tech-stack', '/contact',
+  ]);
+  assert.equal(new Set(navigation.map(({ href }) => href)).size, navigation.length);
   assert.equal(developmentProcess.length, 6);
   assert.ok(developmentProcess.every(({ number, title, desc }) => number && title && desc));
+});
+
+test('tech stack carousel data covers web development and design tools', () => {
+  assert.ok(techStackItems.length >= 18);
+  assert.ok(techStackItems.some(({ name }) => name === 'React'));
+  assert.ok(techStackItems.some(({ name }) => name === 'Figma'));
+  assert.ok(techStackItems.every(({ name, category, icon }) => name && category && icon));
 });
 
 test('assistant responses use current shared profile data', () => {

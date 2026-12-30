@@ -1,6 +1,12 @@
 {
   "rewrites": [
-    { "source": "/projects/:id", "destination": "/index.html" }
+    { "source": "/projects/:id", "destination": "/index.html" },
+    { "source": "/projects", "destination": "/index.html" },
+    { "source": "/services", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/about/:path*", "destination": "/index.html" },
+    { "source": "/tech-stack", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" }
   ],
   "headers": [
     {

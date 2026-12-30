@@ -11,11 +11,11 @@ const serviceIcons = {
 };
 
 const Services = () => (
-  <section id="services" className="services-section">
-    <div className="portfolio-section-inner">
+  <section id="services" className="services-page services-section">
+    <div className="services-page-inner">
       <header className="editorial-section-heading">
         <p className="section-kicker">Ways I can help / 02</p>
-        <h2>From the first screen to the working system.</h2>
+        <h1>From the first screen to the working system.</h1>
         <p>
           Practical design and development support for teams that need a clear,
           usable digital product.

@@ -1,12 +1,35 @@
 export const BIRTH_DATE = '2003-10-11';
 
 export const navigation = [
-  { name: 'Home', href: '#home' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Services', href: '#services' },
-  { name: 'About', href: '#about' },
-  { name: 'Tech Stack', href: '#skills' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '/' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'Services', href: '/services' },
+  { name: 'About', href: '/about' },
+  { name: 'Tech Stack', href: '/tech-stack' },
+  { name: 'Contact', href: '/contact' },
+];
+
+export const techStackItems = [
+  { name: 'React', category: 'Frontend', icon: 'component' },
+  { name: 'Next.js', category: 'Frontend', icon: 'layers' },
+  { name: 'JavaScript', category: 'Frontend', icon: 'code' },
+  { name: 'TypeScript', category: 'Frontend', icon: 'code' },
+  { name: 'HTML5', category: 'Frontend', icon: 'layout' },
+  { name: 'CSS3', category: 'Frontend', icon: 'palette' },
+  { name: 'Tailwind CSS', category: 'Frontend', icon: 'wind' },
+  { name: 'Bootstrap', category: 'Frontend', icon: 'layout' },
+  { name: 'Python', category: 'Backend', icon: 'code' },
+  { name: 'Flask', category: 'Backend', icon: 'server' },
+  { name: 'Django', category: 'Backend', icon: 'server' },
+  { name: 'Node.js', category: 'Backend', icon: 'server' },
+  { name: 'PostgreSQL', category: 'Database', icon: 'database' },
+  { name: 'MySQL', category: 'Database', icon: 'database' },
+  { name: 'Figma', category: 'Design', icon: 'palette' },
+  { name: 'Wireframes & Prototypes', category: 'Design', icon: 'pen' },
+  { name: 'Git & GitHub', category: 'Tools', icon: 'git' },
+  { name: 'Docker', category: 'Tools', icon: 'box' },
+  { name: 'Vercel', category: 'Tools', icon: 'cloud' },
+  { name: 'Bubble.io', category: 'Platforms', icon: 'layers' },
 ];
 
 export const aboutHighlights = [
